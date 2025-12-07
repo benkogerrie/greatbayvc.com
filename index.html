@@ -97,14 +97,29 @@
 </head>
 <body>
     <div class="container">
-        <h1 class="title">Great Bay VC</h1>
+        <h1 class="title" id="title">Great Bay VC</h1>
         <p class="tagline">
-            <span class="tagline-part1">Investing in Tomorrow's</span>
-            <span class="tagline-part2">Innovation</span>
+            <span class="tagline-part1" id="taglinePart1">Investing in Tomorrow's</span>
+            <span class="tagline-part2" id="taglinePart2">Innovation</span>
         </p>
-        <p class="description">
+        <p class="description" id="description">
             We partner with visionary entrepreneurs to build transformative companies that shape the future of technology and business.
         </p>
     </div>
+
+    <script>
+        // Load content from JSON file
+        fetch('/content/homepage.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('title').textContent = data.title;
+                document.getElementById('taglinePart1').textContent = data.taglinePart1;
+                document.getElementById('taglinePart2').textContent = data.taglinePart2;
+                document.getElementById('description').textContent = data.description;
+            })
+            .catch(error => {
+                console.log('Content file not found, using default content');
+            });
+    </script>
 </body>
 </html>
